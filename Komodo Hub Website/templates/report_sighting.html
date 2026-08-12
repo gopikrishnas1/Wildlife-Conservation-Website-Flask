@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Report a Sighting{% endblock %}
+
+{% block content %}
+<!-- Sighting Form -->
+<section class="report-sighting">
+  <h2>Report a Wildlife Sighting</h2>
+
+  <form method="POST" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+
+    <div class="form-group">
+      {{ form.species.label }}
+      {{ form.species(class="form-control", placeholder="Species Name") }}
+      {% for error in form.species.errors %}
+        <div class="error">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="form-group">
+      {{ form.location.label }}
+      {{ form.location(class="form-control", placeholder="Location of Sighting") }}
+      {% for error in form.location.errors %}
+        <div class="error">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="form-group">
+      {{ form.notes.label }}
+      {{ form.notes(class="form-control", placeholder="Additional notes...") }}
+      {% for error in form.notes.errors %}
+        <div class="error">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="form-group">
+      {{ form.media.label }}
+      {{ form.media(class="form-control-file", id="media") }}
+      {% for error in form.media.errors %}
+        <div class="error">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="image-preview" id="imagePreview"></div>
+
+    <button type="submit" class="report-submit-btn">Submit Sighting</button>
+  </form>
+</section>
+{% endblock %}
+
+
+

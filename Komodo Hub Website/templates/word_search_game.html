@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Word Search Game{% endblock %}
+
+
+{% block content %}
+<!-- Word Search -->
+<section class="container">
+  <div class="game-section" data-animate>
+    <h1>Word Search Game</h1>
+    <p>Find Indonesian endangered species names by clicking and dragging across the letters.</p>
+
+    <div id="game-container">
+      <div id="word-grid"></div>
+
+      <!-- Game Info -->
+      <div id="game-info">
+        <div id="word-list">
+          <h3>Words to Find</h3>
+          <ul id="words"></ul>
+        </div>
+
+        <!-- Leaderboard -->
+        <div id="leaderboard">
+          <h3>Leaderboard</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>User</th>
+                <th>Points</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for user in leaderboard %}
+              <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ user.username }}</td>
+                <td>{{ user.points }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <button id="new-game" type="button">Start New Game</button>
+    <p id="message"></p>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/game.js') }}"></script>
+{% endblock %}
+
+

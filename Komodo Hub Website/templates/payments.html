@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Donate to Komodo Hub{% endblock %}
+
+
+{% block content %}
+<!-- Donation -->
+<section class="payment-container" data-animate>
+  <h1>Donate to Komodo Hub</h1>
+  <p class="payment-subtitle">Every contribution helps protect Indonesian wildlife habitats and species.</p>
+
+  <form method="POST" action="{{ url_for('process_donation') }}" class="donation-form">
+    <div class="donation-frequency">
+      <label class="frequency-label">
+        <input type="radio" name="frequency" value="single" required>
+        <span class="frequency-button">Single Donation</span>
+      </label>
+      <label class="frequency-label">
+        <input type="radio" name="frequency" value="monthly">
+        <span class="frequency-button">Monthly Donation</span>
+      </label>
+    </div>
+
+    <div class="preset-options">
+      <label class="preset-option" for="amount60">
+        <input type="radio" name="amount" id="amount60" value="60" required>
+        <span class="preset-amount">&pound;60</span>
+        <span class="preset-description">Supports care for a rescued animal for one week</span>
+      </label>
+
+      <label class="preset-option" for="amount100">
+        <input type="radio" name="amount" id="amount100" value="100">
+        <span class="preset-amount">&pound;100</span>
+        <span class="preset-description">Provides medical support for endangered wildlife</span>
+      </label>
+
+      <label class="preset-option" for="amount250">
+        <input type="radio" name="amount" id="amount250" value="250">
+        <span class="preset-amount">&pound;250</span>
+        <span class="preset-description">Helps fund habitat restoration initiatives</span>
+      </label>
+
+      <div class="preset-option other-option">
+        <input type="radio" name="amount" id="amountOther" value="other">
+        <label for="amountOther" class="preset-amount">Other amount</label>
+        <input type="number" class="other-input" name="custom_amount" placeholder="Enter amount" step="0.01" disabled>
+      </div>
+    </div>
+
+    <button type="submit" class="donate-button">Continue to Payment</button>
+  </form>
+
+  <p class="top-rated">Top Rated Charity: Komodo Hub Animal Conservation</p>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.querySelectorAll('input[name="amount"]').forEach((radio) => {
+    radio.addEventListener('change', function () {
+      const otherInput = document.querySelector('.other-input');
+      if (!otherInput) {
+        return;
+      }
+
+      if (this.id === 'amountOther') {
+        otherInput.disabled = false;
+        otherInput.required = true;
+        otherInput.focus();
+      } else {
+        otherInput.disabled = true;
+        otherInput.required = false;
+        otherInput.value = '';
+      }
+    });
+  });
+</script>
+{% endblock %}
+
+

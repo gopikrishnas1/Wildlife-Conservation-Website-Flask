@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Notifications{% endblock %}
+
+
+{% block content %}
+<!-- Notifications -->
+<section class="notifications-container" data-animate>
+  <header class="notifications-header">
+    <h1>Your Notifications</h1>
+    <p>Search and review recent activity from your account.</p>
+  </header>
+
+  <!-- Filters -->
+  <div class="notifications-controls">
+    <div class="search-bar">
+      <i class="fas fa-search" aria-hidden="true"></i>
+      <input type="text" id="notificationSearch" placeholder="Search notifications">
+    </div>
+
+    <label class="unread-toggle">
+      <input type="checkbox" id="unreadOnly">
+      <span>Show unread only</span>
+    </label>
+  </div>
+
+  <!-- List -->
+  <div class="notifications-list">
+    {% if notifications %}
+      <ul id="notificationList">
+        {% for notification in notifications %}
+        <li
+          class="notification-item {% if not notification['is_read'] %}unread{% endif %}"
+          data-text="{{ notification['content']|lower }}"
+          data-unread="{{ 1 if not notification['is_read'] else 0 }}"
+        >
+          <div class="notification-info">
+            <p class="notification-snippet">{{ notification['content'] }}</p>
+            <p class="notification-timestamp">{{ notification['timestamp'] }}</p>
+          </div>
+          <span class="status-pill">{% if not notification['is_read'] %}Unread{% else %}Read{% endif %}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      <p class="no-notifications" id="noNotifications" hidden>No notifications match your filters.</p>
+    {% else %}
+      <p class="no-notifications">You have no notifications.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const searchInput = document.getElementById("notificationSearch");
+    const unreadOnly = document.getElementById("unreadOnly");
+    const list = document.getElementById("notificationList");
+    const noResults = document.getElementById("noNotifications");
+
+    if (!searchInput || !unreadOnly || !list) {
+      return;
+    }
+
+    const items = Array.from(list.querySelectorAll(".notification-item"));
+
+    const applyFilters = () => {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      items.forEach((item) => {
+        const matchesText = item.dataset.text.includes(query);
+        const matchesUnread = !unreadOnly.checked || item.dataset.unread === "1";
+        const visible = matchesText && matchesUnread;
+        item.hidden = !visible;
+        if (visible) {
+          visibleCount += 1;
+        }
+      });
+
+      if (noResults) {
+        noResults.hidden = visibleCount !== 0;
+      }
+    };
+
+    searchInput.addEventListener("input", applyFilters);
+    unreadOnly.addEventListener("change", applyFilters);
+  });
+</script>
+{% endblock %}
+
+

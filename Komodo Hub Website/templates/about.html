@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}About Us{% endblock %}
+
+{% block content %}
+<!-- Intro -->
+<section class="about-hero">
+  <div class="about-hero-content" data-animate>
+    <h1>About Us</h1>
+    <p>Komodo Hub</p>
+    <div class="about-buttons">
+      <a href="{{ url_for('endangered_species') }}" class="about-btn light">Learn More</a>
+      <a href="{{ url_for('login') }}" class="about-btn dark">Sign In</a>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section class="info-section">
+  <div class="info-container" data-animate>
+    <article class="info-box">
+      <div class="info-header">
+        <span>Our Mission</span>
+        <button class="toggle-btn" type="button" aria-label="Toggle Our Mission"><i class="fas fa-chevron-down"></i></button>
+      </div>
+      <div class="info-content">
+        <p>
+          Our commitment at Komodo Hub is to bring digital advancement to Indonesian wildlife conservation. The platform unites communities, schools, and conservation enthusiasts to protect endangered species while building stronger environmental awareness.
+        </p>
+      </div>
+    </article>
+
+    <article class="info-box">
+      <div class="info-header">
+        <span>Who We Are</span>
+        <button class="toggle-btn" type="button" aria-label="Toggle Who We Are"><i class="fas fa-chevron-down"></i></button>
+      </div>
+      <div class="info-content">
+        <p>
+          Yayasan Komodo supports Komodo Hub under its biodiversity protection mission. With strategic funding and organizational support, we built a digital framework that helps people and institutions learn, contribute, and participate in species protection.
+        </p>
+      </div>
+    </article>
+
+    <article class="info-box">
+      <div class="info-header">
+        <span>What We Do</span>
+        <button class="toggle-btn" type="button" aria-label="Toggle What We Do"><i class="fas fa-chevron-down"></i></button>
+      </div>
+      <div class="info-content">
+        <p><strong>Educate and Engage</strong> - We provide wildlife learning resources for students, teachers, and communities.</p>
+        <p><strong>Support Conservation Efforts</strong> - Users can report sightings, join initiatives, and share field observations.</p>
+        <p><strong>Empower Communities</strong> - Local communities and schools get the tools they need to protect biodiversity.</p>
+        <p><strong>Ensure Digital Security</strong> - We prioritize data privacy and child safety through secure platform practices.</p>
+      </div>
+    </article>
+
+    <article class="info-box">
+      <div class="info-header">
+        <span>Join Us in Making a Difference</span>
+        <button class="toggle-btn" type="button" aria-label="Toggle Join Us"><i class="fas fa-chevron-down"></i></button>
+      </div>
+      <div class="info-content">
+        <p>
+          Conservation is a shared effort. Whether you are an educator, student, researcher, or wildlife enthusiast, you can contribute through Komodo Hub and help safeguard Indonesia's wildlife for future generations.
+        </p>
+        <p>Let us create impact - one digital step at a time.</p>
+      </div>
+    </article>
+  </div>
+</section>
+{% endblock %}
+
+
+
+

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Komodo Hub{% endblock %}</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+
+<body class="{% block body_class %}base-page{% endblock %}">
+  <!-- Navigation -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Main navigation">
+      <div class="logo">
+        <a href="{{ url_for('index') }}" aria-label="Komodo Hub Home">
+          <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Komodo Hub Logo">
+        </a>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation" aria-controls="siteNav" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="siteNav">
+        <li><a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">Home</a></li>
+        <li><a href="{{ url_for('about') }}" class="{% if request.endpoint == 'about' %}active{% endif %}">About Us</a></li>
+        <li><a href="{{ url_for('endangered_species') }}" class="{% if request.endpoint == 'endangered_species' %}active{% endif %}">Endangered Species</a></li>
+        <li><a href="{{ url_for('word_search_game') }}" class="{% if request.endpoint == 'word_search_game' %}active{% endif %}">Word Game</a></li>
+        <li><a href="{{ url_for('payments') }}" class="{% if request.endpoint in ['payments', 'payment_options', 'card_payment'] %}active{% endif %}">Donate</a></li>
+      </ul>
+
+      <div class="nav-auth">
+        {% if 'user_id' in session %}
+        <div class="user-dropdown" id="userDropdown">
+          <button class="user-btn" id="userDropdownBtn" type="button" aria-expanded="false" aria-controls="dropdownMenu">
+            Hi, {{ session['user_name'] }} <i class="fas fa-caret-down"></i>
+          </button>
+          <ul class="dropdown-menu" id="dropdownMenu">
+            <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+            <li><a href="{{ url_for('messages') }}">Messages</a></li>
+            <li><a href="{{ url_for('notifications') }}">Notifications</a></li>
+            {% if session['role'] == 'admin' %}
+              <li><a href="{{ url_for('admin_dashboard') }}">Admin Dashboard</a></li>
+            {% endif %}
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+          </ul>
+        </div>
+        {% else %}
+          <a href="{{ url_for('register') }}" class="btn round-btn">Sign Up</a>
+          <a href="{{ url_for('login') }}" class="btn round-btn outline">Sign In</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  <!-- Alerts -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-messages container">
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- Content -->
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container container">
+      <div class="footer-about">
+        <h2>Komodo Hub</h2>
+        <p>Empowering conservation through technology and education.</p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="{{ url_for('index') }}">Home</a></li>
+          <li><a href="{{ url_for('about') }}">About Us</a></li>
+          <li><a href="{{ url_for('endangered_species') }}">Endangered Species</a></li>
+          <li><a href="{{ url_for('payments') }}">Donate</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-subscribe">
+        <h3>Stay Updated</h3>
+        <p>Subscribe for the latest conservation updates.</p>
+        <form action="{{ url_for('subscribe_newsletter') }}" method="POST" class="subscribe-form">
+          <input type="email" name="email" placeholder="Enter your email" required>
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Komodo Hub Wildlife Conservation. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
+

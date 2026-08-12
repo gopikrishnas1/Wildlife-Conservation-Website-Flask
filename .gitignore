@@ -1,0 +1,15 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Local virtual environment
+Komodo Hub Website/.venv/
+
+# Local runtime data
+Komodo Hub Website/UNIT.sqlite3
+Komodo Hub Website/static/uploads/
+
+# Editor / OS files
+.vscode/
+.DS_Store
+Thumbs.db

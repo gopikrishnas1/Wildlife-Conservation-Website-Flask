@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<!-- Dashboard -->
+<section class="dashboard-container" data-animate>
+  <header class="dashboard-header">
+    <p class="dashboard-eyebrow">Personal Dashboard</p>
+    <h1>Welcome back, {{ session['user_name'] }}.</h1>
+    <p>Track your progress and continue supporting wildlife conservation.</p>
+  </header>
+
+  <!-- Stats -->
+  <div class="dashboard-stats">
+    <article class="stat-card">
+      <p class="stat-label">Current role</p>
+      <h2>{{ session['role']|capitalize }}</h2>
+    </article>
+    <article class="stat-card highlight">
+      <p class="stat-label">Conservation points</p>
+      <h2>{{ points }}</h2>
+    </article>
+  </div>
+
+  <p class="dashboard-copy">
+    Explore Komodo Hub to report sightings, view messages and notifications, or play the word search game.
+  </p>
+
+  <!-- Actions -->
+  <div class="dashboard-actions">
+    <a href="{{ url_for('report_sighting') }}" class="dashboard-btn"><i class="fas fa-camera"></i><span>Report a Sighting</span></a>
+    <a href="{{ url_for('messages') }}" class="dashboard-btn"><i class="fas fa-envelope"></i><span>Messages</span></a>
+    <a href="{{ url_for('notifications') }}" class="dashboard-btn"><i class="fas fa-bell"></i><span>Notifications</span></a>
+    <a href="{{ url_for('word_search_game') }}" class="dashboard-btn"><i class="fas fa-puzzle-piece"></i><span>Play Word Search</span></a>
+  </div>
+
+  <!-- Admin -->
+  {% if session['role']|lower == 'admin' %}
+    <div class="admin-tools">
+      <p class="admin-tools-label">Admin tools</p>
+      <a href="{{ url_for('admin_dashboard') }}" class="dashboard-btn admin-btn">
+        <i class="fas fa-shield-alt"></i><span>Open Admin Dashboard</span>
+      </a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
+
+

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block body_class %}register-page{% endblock %}
+
+{% block content %}
+<!-- Register -->
+<section class="auth-page register-page">
+  <div class="auth-card" data-animate>
+    <h1>Create Account</h1>
+    <p class="auth-subtitle">Join Komodo Hub and help protect endangered species.</p>
+
+    <form method="POST" class="auth-form">
+      <div class="auth-form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required>
+      </div>
+
+      <div class="auth-form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div class="auth-form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+
+      <div class="auth-form-group">
+        <label for="confirm_password">Confirm Password</label>
+        <input type="password" id="confirm_password" name="confirm_password" required>
+      </div>
+
+      <div class="auth-form-group">
+        <label for="role">Role</label>
+        <select id="role" name="role" required>
+          <option value="teacher">Teacher</option>
+          <option value="student">Student</option>
+          <option value="community">Community Member</option>
+        </select>
+      </div>
+
+      <button type="submit" class="auth-btn">Register</button>
+    </form>
+
+    <p class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
+  </div>
+</section>
+{% endblock %}
+
+
+
+
